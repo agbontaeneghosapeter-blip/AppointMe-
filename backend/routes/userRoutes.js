@@ -3,6 +3,7 @@ const router = express.Router()
 
 const userModel = require("../models/userModel");
 const authenticateToken = require("../middleware/authMiddleware");
+const authorizeRoles = require("../middleware/roleMiddleware");
 
 router.post("/register", (req, res) => {
     const { fullName, email, password, phone, role } = req.body;
@@ -105,6 +106,13 @@ router.get("/profile", authenticateToken, (req, res) => {
     });
 }
 );
+
+router.get("/provider-dashboard", authenticateToken, authorizeRoles("provider"), (req, res) => {
+    res.status(200).json({
+        success: true,
+        message: "Welcome to the provider dashboard"
+    });
+});
 
 
 
