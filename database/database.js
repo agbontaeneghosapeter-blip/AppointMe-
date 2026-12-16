@@ -24,6 +24,31 @@ db.exec(`
     )
 `);
 
+
+db.exec(`
+    CREATE TABLE IF NOT EXISTS appointments (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+
+        customer_id INTEGER NOT NULL,
+        service_id INTEGER NOT NULL,
+        provider_id INTEGER NOT NULL,
+
+        appointment_date TEXT NOT NULL,
+        appointment_time TEXT NOT NULL,
+
+        status TEXT NOT NULL DEFAULT 'pending'
+        CHECK (
+            status IN ('pending', 'approved', 'rejected', 'cancelled')
+        ),
+
+        created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+
+        FOREIGN KEY (customer_id) REFERENCES users(id),
+        FOREIGN KEY (service_id) REFERENCES services(id),
+        FOREIGN KEY (provider_id) REFERENCES users(id)
+    )
+`);
+
 db.pragma("foreign_keys = ON");
 console.log("AppointMe database is connected successfully");
 
